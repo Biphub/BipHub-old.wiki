@@ -40,3 +40,26 @@ For CMD Shell users
 docker-machine env --shell cmd default
 ```
 
+## Starting your development environment with docker-compose
+
+Assuming that you have cloned latest master branch of [Bipflow](https://github.com/Biphub/BipHub). Navigate to the Bipflow source code directory and run
+
+```
+docker-compose -f ./docker-compose.dev.yml up
+```
+
+### Verify service status
+
+```
+docker-compose -f ./docker-compose.dev.yml ps
+```
+
+### Retrieve docker-machine ip
+```
+docker-machine ip
+```
+
+Once you have the IP address, navigate to it with :3000 port appended to it.
+e.g. ``` 123.123.123.123:3000 ```
+
+Bipflow development environment has [Nodemon](https://github.com/remy/nodemon) for server side code reload. And [Webpack-dev-server](https://webpack.github.io/docs/webpack-dev-server.html) for frontend live-reloading upon source code change on your host machine.
