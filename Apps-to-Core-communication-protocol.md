@@ -1,0 +1,9 @@
+The communication protocol is based on WebSocket at the moment with Socket.io support. Apps to Core messages have guaranteed destination, which is the core server. Core to Apps communication is using socket.io broadcasting feature. Core broadcasts a message using a unique id to all the apps and it is apps' responsibility to be able to pick up the messages (idea reviewing required).
+
+## Apps to Core communication
+
+| Name            | Description                                         | Key: string  | Values: JSON  |
+| --------------- |:---------------------------------------------------:|:------------:|:-------------:|
+| Register App    | Signal core to register current app to the database | REGISTER_APP | { name: string, label: string, description: string }
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
