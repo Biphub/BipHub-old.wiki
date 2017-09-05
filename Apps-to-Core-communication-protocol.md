@@ -8,7 +8,7 @@ The communication protocol is based on WebSocket at the moment with Socket.io su
 | Incoming action | App received a message from external source          | INCOMING_MESSAGE | jump    |
 | Ping            | Pings the core to check uptime                       | PING             | jump    |
 
-1. Register App Payload
+### 1. Register App Payload
 
 type: json
 
@@ -22,7 +22,21 @@ type: json
 | incomingActions | true     | list of incoming actions (triggered by external APIs. see details                   |
 | outgoingActions | true     | list of outgoing actions (apps use them to trigger external APIs) see details       |
 
-### Example Register app payload
+##### incomingActions payload
+
+type: json
+
+key: name of the incomingAction
+
+| Name         | Required | description                                                                             | 
+| -------------|:--------:|:---------------------------------------------------------------------------------------:|
+| type         | false    | ?
+| name         | false    | ?
+| description  | false    | description about this action
+| conditions   | false    | List of conditions it can have accoding to incoming payload (e.g. message container xx) |
+| fields       | true     | Describes structure of json payload                                                     |
+
+#### Example Register app payload
 
 ```
 {
