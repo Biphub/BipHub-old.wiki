@@ -12,6 +12,7 @@ The communication protocol is based on WebSocket at the moment with Socket.io su
 
 type: json
 | Name            | Required | description                                                                         | 
+| --------------- |:--------:|:-----------------------------------------------------------------------------------:|
 | name            | true     | Unique name used by the system                                                      |
 | label           | true     | Name used to display in the frontend                                                |
 | version         | true     | version of the app. It can be "latest" or numerical values in "{d}.{d}.{d}" pattern |
