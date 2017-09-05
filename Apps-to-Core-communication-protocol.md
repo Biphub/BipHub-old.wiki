@@ -2,7 +2,9 @@ The communication protocol is based on WebSocket at the moment with Socket.io su
 
 ## Apps to Core communication
 
-| Name            | Description                                         | Key: string  | Values: JSON  |
-| --------------- |:---------------------------------------------------:|:------------:|:-------------:|
-| Register App    | Signals core to register current app to the database | REGISTER_APP | { name: string, label: string, description: string, instructions: string, icon: string, incomingActions: json, outgoingActions: json }
-| 
+| Name            | Description                                          | Key: string      | Values  |
+| --------------- |:----------------------------------------------------:|:----------------:|:-------:|
+| Register App    | Signals core to register current app to the database | REGISTER_APP     | jump    |
+| Incoming action | App received a message from external source          | INCOMING_MESSAGE | jump    |
+| Ping            | Pings the core to check uptime                       | PING             | jump    |
+
