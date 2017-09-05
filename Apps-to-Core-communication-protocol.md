@@ -4,6 +4,5 @@ The communication protocol is based on WebSocket at the moment with Socket.io su
 
 | Name            | Description                                         | Key: string  | Values: JSON  |
 | --------------- |:---------------------------------------------------:|:------------:|:-------------:|
-| Register App    | Signal core to register current app to the database | REGISTER_APP | { name: string, label: string, description: string }
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Register App    | Signal core to register current app to the database | REGISTER_APP | { name: string, label: string, description: string, instructions: string, icon: string, incomingActions: json, outgoingActions: json }
+| 
