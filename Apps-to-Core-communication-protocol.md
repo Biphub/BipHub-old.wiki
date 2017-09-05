@@ -35,6 +35,7 @@ key: name of the incomingAction
 | description  | false    | description about this action
 | conditions   | false    | List of conditions it can have accoding to incoming payload (e.g. message container xx) |
 | fields       | true     | Describes structure of json payload                                                     |
+| options      | false    | list of options ??                                                                      |
 
 #### Example Register app payload
 
