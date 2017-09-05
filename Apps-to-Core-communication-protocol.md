@@ -56,8 +56,8 @@ type: json
     }
   },
   outgoingActions: [
-		{ name: 'createCard' },
-		{ name: 'deleteCard' }
+    { name: 'createCard' },
+    { name: 'deleteCard' }
   ]
 }
 
