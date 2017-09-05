@@ -2,9 +2,60 @@ The communication protocol is based on WebSocket at the moment with Socket.io su
 
 ## Apps to Core communication
 
-| Name            | Description                                          | Key: string      | Values  |
+| Name            | Description                                          | Key: string      | Payload |
 | --------------- |:----------------------------------------------------:|:----------------:|:-------:|
 | Register App    | Signals core to register current app to the database | REGISTER_APP     | jump    |
 | Incoming action | App received a message from external source          | INCOMING_MESSAGE | jump    |
 | Ping            | Pings the core to check uptime                       | PING             | jump    |
 
+1. Register App Payload
+
+type: json
+| Name            | Required | description                                                                         | 
+| name            | true     | Unique name used by the system                                                      |
+| label           | true     | Name used to display in the frontend                                                |
+| version         | true     | version of the app. It can be "latest" or numerical values in "{d}.{d}.{d}" pattern |
+| description     | false    | description of the app                                                              |
+| icon            | false    | icon of the app                                                                     |
+| incomingActions | true     | list of incoming actions (triggered by external APIs. see details                   |
+| outgoingActions | true     | list of outgoing actions (apps use them to trigger external APIs) see details       |
+
+Example Register app payload:
+```
+{
+  name: 'biphub-discord',
+  label: 'Discord',
+  description: `Step up your game with a modern voice & text chat app. Crystal clear voice,
+  multiple server and channel support, mobile apps, and more.`,
+  instructions: 'https://discordapp.com/developers/docs/intro',
+  icon: 'icon-discord.png',
+  incomingActions: {
+    message: {
+      type: 'webhook/ws',
+      name: 'message',
+      description: 'Message event that triggers when there is a new message',
+      conditions: {
+        matches: {
+          name: 'matches',
+          required_fields: ['content']
+        },
+        contains: {
+          name: 'contains',
+          required_fields: ['content']
+        }
+      },
+      fields: {
+        content: { type: 'string', name: 'content' }
+      },
+      options: {
+        channel: { type: 'string', name: 'channel' }
+      }
+    }
+  },
+  outgoingActions: [
+		{ name: 'createCard' },
+		{ name: 'deleteCard' }
+  ]
+}
+
+```
