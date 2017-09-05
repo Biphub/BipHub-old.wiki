@@ -11,6 +11,7 @@ The communication protocol is based on WebSocket at the moment with Socket.io su
 1. Register App Payload
 
 type: json
+
 | Name            | Required | description                                                                         | 
 | --------------- |:--------:|:-----------------------------------------------------------------------------------:|
 | name            | true     | Unique name used by the system                                                      |
@@ -21,7 +22,8 @@ type: json
 | incomingActions | true     | list of incoming actions (triggered by external APIs. see details                   |
 | outgoingActions | true     | list of outgoing actions (apps use them to trigger external APIs) see details       |
 
-Example Register app payload:
+### Example Register app payload
+
 ```
 {
   name: 'biphub-discord',
